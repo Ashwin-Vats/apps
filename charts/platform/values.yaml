@@ -26,7 +26,7 @@ cert-manager:
   installCRDs: true
   serviceAccount:
     annotations:
-      eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/cert-manager"
+      eks.amazonaws.com/role-arn: ""  # Will be set by environment-specific values
   securityContext:
     fsGroup: 1001
 
@@ -35,7 +35,7 @@ external-dns:
   enabled: true
   serviceAccount:
     annotations:
-      eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/external-dns"
+      eks.amazonaws.com/role-arn: ""  # Will be set by environment-specific values
   domainFilters:
     - "corp.example.internal"
   policy: sync
@@ -84,7 +84,7 @@ kube-prometheus-stack:
   prometheus:
     serviceAccount:
       annotations:
-        eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/prometheus"
+        eks.amazonaws.com/role-arn: ""  # Will be set by environment-specific values
     prometheusSpec:
       serviceMonitorSelectorNilUsesHelmValues: false
       ruleSelectorNilUsesHelmValues: false
@@ -108,9 +108,9 @@ cluster-autoscaler:
   enabled: true
   serviceAccount:
     annotations:
-      eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/cluster-autoscaler"
+      eks.amazonaws.com/role-arn: ""  # Will be set by environment-specific values
   autoDiscovery:
-    clusterName: "retail-store-dev"
+    clusterName: ""  # Will be set by environment-specific values
   awsRegion: "us-east-1"
 
 # Metrics Server
@@ -123,12 +123,12 @@ metrics-server:
 # AWS Load Balancer Controller
 aws-load-balancer-controller:
   enabled: true
-  clusterName: "retail-store-dev"
+  clusterName: ""  # Will be set by environment-specific values
   serviceAccount:
     annotations:
-      eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/aws-load-balancer-controller"
+      eks.amazonaws.com/role-arn: ""  # Will be set by environment-specific values
   region: "us-east-1"
-  vpcId: "vpc-12345678"
+  vpcId: ""  # Will be set by environment-specific values
 
 # Global configuration
 global:
@@ -136,4 +136,4 @@ global:
   domain: corp.example.internal
   aws:
     region: us-east-1
-    accountId: "123456789012"
+    accountId: ""  # Will be set by environment-specific values
