@@ -1,0 +1,58 @@
+# Default values for retail-store-ui
+replicaCount: 1
+
+image:
+  repository: public.ecr.aws/aws-containers/retail-store-sample-ui
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  hosts:
+    - host: ui.dev.corp.example.internal
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ui-tls
+      hosts:
+        - ui.dev.corp.example.internal
+
+resources:
+  requests:
+    memory: "128Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "200m"
+
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+configMap:
+  data:
+    API_BASE_URL: "http://catalog.dev.svc.cluster.local"
+    CART_BASE_URL: "http://cart.dev.svc.cluster.local"
+
+serviceAccount:
+  create: true
+  name: retail-store-ui
+
+podSecurityContext: {}
+securityContext: {}

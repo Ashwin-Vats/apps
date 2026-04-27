@@ -1,0 +1,36 @@
+# Staging values for retail-store-ui
+replicaCount: 2
+
+image:
+  tag: "v1.0.0-stage"
+
+ingress:
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-production
+  hosts:
+    - host: ui.stage.corp.example.internal
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ui-tls
+      hosts:
+        - ui.stage.corp.example.internal
+
+configMap:
+  data:
+    API_BASE_URL: "http://catalog.stage.svc.cluster.local"
+    CART_BASE_URL: "http://cart.stage.svc.cluster.local"
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "200m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"

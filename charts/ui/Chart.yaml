@@ -1,0 +1,16 @@
+apiVersion: v2
+name: retail-store-ui
+description: Retail Store UI Service
+type: application
+version: 0.1.0
+appVersion: "1.0"
+keywords:
+  - retail
+  - ui
+  - microservice
+home: https://github.com/aws-containers/retail-store-sample-app
+sources:
+  - https://github.com/aws-containers/retail-store-sample-app
+maintainers:
+  - name: AWS Containers
+    email: aws-containers@amazon.com

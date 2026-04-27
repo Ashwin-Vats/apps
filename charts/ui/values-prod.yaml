@@ -1,0 +1,40 @@
+# Production values for retail-store-ui
+replicaCount: 3
+
+image:
+  tag: "v1.0.0-prod"
+
+ingress:
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-production
+  hosts:
+    - host: ui.prod.corp.example.internal
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ui-tls
+      hosts:
+        - ui.prod.corp.example.internal
+
+configMap:
+  data:
+    API_BASE_URL: "http://catalog.prod.svc.cluster.local"
+    CART_BASE_URL: "http://cart.prod.svc.cluster.local"
+
+hpa:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "500m"
+  limits:
+    memory: "1Gi"
+    cpu: "1000m"
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
